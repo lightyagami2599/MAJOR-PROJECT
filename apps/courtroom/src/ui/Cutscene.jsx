@@ -64,7 +64,51 @@ function prefersReducedMotion() {
     && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 }
 
+function OpeningVideo({ onComplete }) {
+  const videoRef = useRef(null)
+  const [muted, setMuted] = useState(true)
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key === 'Escape' || event.key === ' ' || event.key === 'Enter') {
+        event.preventDefault()
+        onComplete?.()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onComplete])
+  const unmute = () => {
+    const v = videoRef.current
+    if (v) { v.muted = false; v.volume = 1; v.play?.() }
+    setMuted(false)
+  }
+  return (
+    <div className="cutscene">
+      <video
+        ref={videoRef}
+        className="cutscene-video"
+        src="/video/opening-noir.mp4"
+        poster="/video/frame_0.jpg"
+        autoPlay
+        muted
+        playsInline
+        onEnded={() => onComplete?.()}
+        onError={() => onComplete?.()}
+      />
+      {muted ? (
+        <button type="button" className="cutscene-sound" onClick={unmute}>
+          Tap for sound
+        </button>
+      ) : null}
+      <button type="button" className="cutscene-skip" onClick={() => onComplete?.()}>
+        SKIP
+      </button>
+    </div>
+  )
+}
+
 export default function Cutscene({ type, onComplete }) {
+  if (type === 'opening') return <OpeningVideo onComplete={onComplete} />
   const [index, setIndex] = useState(0)
   const [text, setText] = useState('')
   const [pan, setPan] = useState([0, 0])
