@@ -79,8 +79,13 @@ function OpeningVideo({ onComplete }) {
   }, [onComplete])
   const unmute = () => {
     const v = videoRef.current
-    if (v) { v.muted = false; v.volume = 1; v.play?.() }
     setMuted(false)
+    if (v) {
+      v.muted = false
+      v.volume = 1
+      v.currentTime = 0
+      v.play?.()
+    }
   }
   return (
     <div className="cutscene">
@@ -90,14 +95,15 @@ function OpeningVideo({ onComplete }) {
         src="/video/opening-noir.mp4"
         poster="/video/frame_0.jpg"
         autoPlay
-        muted
+        muted={muted}
         playsInline
+        onClick={muted ? unmute : undefined}
         onEnded={() => onComplete?.()}
         onError={() => onComplete?.()}
       />
       {muted ? (
         <button type="button" className="cutscene-sound" onClick={unmute}>
-          Tap for sound
+          🔊 Tap for sound — narration
         </button>
       ) : null}
       <button type="button" className="cutscene-skip" onClick={() => onComplete?.()}>
