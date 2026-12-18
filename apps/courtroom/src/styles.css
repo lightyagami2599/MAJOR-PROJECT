@@ -1801,3 +1801,24 @@ select {
   opacity: 0.5;
 }
 .cutscene-skip:hover { opacity: 1; }
+
+.cutscene-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+.cutscene-sound {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel-veil);
+  border: 1px solid var(--edge-lit);
+  color: var(--ink);
+  padding: 10px 22px;
+  cursor: pointer;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+.cutscene .cutscene-skip { z-index: 2; }
